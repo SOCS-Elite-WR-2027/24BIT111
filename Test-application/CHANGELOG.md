@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [43d0342] - 2026-12-17 22:21:30 IST
+
+- **Progression**: `d516bfe` --> `9749bb5` --> `43d0342`
+- **Old Commit Hash**: `d516bfe`
+- **New Commit Hash**: `43d0342`
+- **Timestamp (IST)**: `2026-12-17 22:21:30 IST`
+- **Commit Message**: `feat(app): implement Workiva screens, models, and offline store`
+
+### Progression Summary
+Generated `android/` and `web/` platform runners in `Test-application/Source-Code/` after installing Flutter 3.50.3.
+Implemented `Workshop`, `Organizer`, and `FollowUpItem` models with JSON serialization, `SeedData`, `LocalStorageService` (`shared_preferences`), and `WorkivaStore`.
+Built full content across `OverviewScreen`, `WorkshopsScreen`, `WorkshopDetailScreen`, `WorkshopFormScreen`, `OrganizersScreen`, `OrganizerDetailScreen`, and `FollowUpsScreen`.
+Verified `flutter analyze` (0 errors) and `flutter test` (2/2 tests passed), and served the web preview on `http://localhost:8000`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-17__21-10-41.log` (7.0 KB) covers this session across VS Code, Chrome, and Edge.
+It records the Step 3 commit confirmation (`yes`) and the start of the `localhost:8000` preview request (`i need...`).
+Subsequent prompt interactions in this session were not yet flushed to a newer log file.
+
+---
+
 ## [d516bfe] - 2026-12-17 21:58:00 IST
 
 - **Progression**: `e9bd9b7` --> `d516bfe`
