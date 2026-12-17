@@ -1,41 +1,36 @@
 import 'package:flutter/material.dart';
 import 'screens/home_shell.dart';
+import 'state/workiva_store.dart';
 import 'theme/app_theme.dart';
 
 void main() {
-  runApp(const WorkivaApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  final store = WorkivaStore();
+  store.init();
+  runApp(WorkivaApp(store: store));
 }
 
-class WorkivaApp extends StatefulWidget {
-  const WorkivaApp({super.key});
+class WorkivaApp extends StatelessWidget {
+  const WorkivaApp({super.key, this.store});
 
-  @override
-  State<WorkivaApp> createState() => _WorkivaAppState();
-}
-
-class _WorkivaAppState extends State<WorkivaApp> {
-  ThemeMode _themeMode = ThemeMode.system;
-
-  void _toggleTheme() {
-    setState(() {
-      _themeMode = _themeMode == ThemeMode.dark
-          ? ThemeMode.light
-          : ThemeMode.dark;
-    });
-  }
+  final WorkivaStore? store;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Workiva',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: _themeMode,
-      home: HomeShell(
-        themeMode: _themeMode,
-        onToggleTheme: _toggleTheme,
-      ),
+    final activeStore = store ?? WorkivaStore();
+
+    return ListenableBuilder(
+      listenable: activeStore,
+      builder: (context, _) {
+        return MaterialApp(
+          title: 'Workiva',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.lightTheme,
+          darkTheme: AppTheme.darkTheme,
+          themeMode: activeStore.themeMode,
+          home: HomeShell(store: activeStore),
+        );
+      },
     );
   }
 }

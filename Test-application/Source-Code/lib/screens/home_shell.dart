@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../state/workiva_store.dart';
 import 'follow_ups_screen.dart';
 import 'organizers_screen.dart';
 import 'overview_screen.dart';
 import 'workshops_screen.dart';
 
 class HomeShell extends StatefulWidget {
-  const HomeShell({
-    super.key,
-    required this.themeMode,
-    required this.onToggleTheme,
-  });
+  const HomeShell({super.key, required this.store});
 
-  final ThemeMode themeMode;
-  final VoidCallback onToggleTheme;
+  final WorkivaStore store;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -22,16 +18,19 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _selectedIndex = 0;
 
-  static const List<Widget> _pages = [
-    OverviewScreen(),
-    WorkshopsScreen(),
-    OrganizersScreen(),
-    FollowUpsScreen(),
-  ];
-
   @override
   Widget build(BuildContext context) {
-    final isDark = widget.themeMode == ThemeMode.dark;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    final pages = [
+      OverviewScreen(
+        store: widget.store,
+        onNavigateTab: (idx) => setState(() => _selectedIndex = idx),
+      ),
+      WorkshopsScreen(store: widget.store),
+      OrganizersScreen(store: widget.store),
+      FollowUpsScreen(store: widget.store),
+    ];
 
     return Scaffold(
       appBar: AppBar(
@@ -39,12 +38,12 @@ class _HomeShellState extends State<HomeShell> {
         actions: [
           IconButton(
             tooltip: isDark ? 'Switch to light mode' : 'Switch to dark mode',
-            onPressed: widget.onToggleTheme,
+            onPressed: widget.store.toggleTheme,
             icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
           ),
         ],
       ),
-      body: _pages[_selectedIndex],
+      body: pages[_selectedIndex],
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) {

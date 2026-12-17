@@ -9,6 +9,12 @@ class AppTheme {
           seedColor: seedColor,
           brightness: Brightness.light,
         ),
+        cardTheme: CardThemeData(
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
       );
 
   static ThemeData get darkTheme => ThemeData(
@@ -16,6 +22,12 @@ class AppTheme {
         colorScheme: ColorScheme.fromSeed(
           seedColor: seedColor,
           brightness: Brightness.dark,
+        ),
+        cardTheme: CardThemeData(
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
         ),
       );
 }
